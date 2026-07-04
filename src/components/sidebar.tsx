@@ -2,11 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Home } from 'lucide-react'
+import { Home, Compass, BookHeart, MessageCircleHeart } from 'lucide-react'
 
 // Adicione novos itens aqui conforme as features do app crescem.
 const NAV = [
   { href: '/dashboard', label: 'Início', icon: Home },
+  { href: '/diagnostico', label: 'Diagnóstico', icon: Compass },
+  { href: '/biblioteca', label: 'Biblioteca', icon: BookHeart },
+  { href: '/gerador', label: 'Gerador', icon: MessageCircleHeart },
 ]
 
 export function Sidebar() {
@@ -19,7 +22,10 @@ export function Sidebar() {
         {/* Nav — pt-16 acomoda o header fixo (h-14) */}
         <nav className="flex flex-1 flex-col gap-0.5 px-3 pt-16">
           {NAV.map(({ href, label, icon: Icon }) => {
-            const active = pathname === href
+            const active =
+              href === '/dashboard'
+                ? pathname === href
+                : pathname === href || pathname.startsWith(href + '/')
             return (
               <Link
                 key={href}

@@ -1,7 +1,13 @@
-# 8D Boilerplate
+# Desafios da Paixão
 
-Boilerplate genérico para novos apps. Construído com "Senior Agile Vibe Coder":
-XP discipline (TDD, small releases, refactoring) + Claude Code como parceiro de implementação.
+App de micro-desafios de conversa para mulheres se comunicarem com mais segurança, leveza e
+estratégia em situações amorosas. Construído sobre o 8D Boilerplate com "Senior Agile Vibe
+Coder": XP discipline (TDD, small releases, refactoring) + Claude Code como parceiro.
+
+Conteúdo do curso é estático e tipado em `src/content/`; a lógica pura (diagnóstico, gerador)
+fica em `src/lib/`. Guardrail de marca: o app ensina **estratégia, não manipulação** — o
+diagnóstico força "situação vermelha / não insistir" quando há bloqueio, pedido de espaço,
+comprometimento com outra pessoa ou desrespeito.
 
 ## Stack
 
@@ -9,7 +15,7 @@ XP discipline (TDD, small releases, refactoring) + Claude Code como parceiro de 
 |---|---|
 | Framework | Next.js 16 App Router + TypeScript strict |
 | Estilo | Tailwind CSS + shadcn/ui |
-| Auth | Supabase Auth — e-mail+senha e magic link |
+| Auth | Supabase Auth — e-mail+senha (magic link removido) |
 | Banco | PostgreSQL via Supabase + Prisma ORM |
 | Deploy | Vercel |
 | Package manager | pnpm 10 / Node 22 |
@@ -20,11 +26,16 @@ XP discipline (TDD, small releases, refactoring) + Claude Code como parceiro de 
 | Rota | Propósito |
 |---|---|
 | /login | Login por e-mail+senha ou magic link — único ponto de entrada público |
-| /dashboard | Placeholder — home do app, construa suas features aqui |
+| /dashboard | Home "Comece por aqui" — grid das áreas do app |
+| /diagnostico | Questionário → classifica verde / amarelo / vermelho |
+| /biblioteca, /biblioteca/[slug] | Biblioteca dos 7 micro-desafios + detalhe |
+| /gerador | Gerador de frases (situação × estado × objetivo × tom) |
 | /admin/usuarios | Criar/deletar usuários (restrito a `ADMIN_EMAIL`) |
 
-Middleware protege tudo exceto `/login`, `/auth/callback` e `/api/auth/send-link`.
-Adicione novas rotas públicas em `PUBLIC_PATHS` (`src/lib/middleware-action.ts`).
+Login é **apenas e-mail+senha** (magic link removido — não há domínio/SMTP próprio).
+Usuários são criados já confirmados via `/admin/usuarios` (service role). Middleware protege
+tudo exceto `/login`; adicione novas rotas públicas em `PUBLIC_PATHS`
+(`src/lib/middleware-action.ts`).
 
 ## Schema Prisma
 

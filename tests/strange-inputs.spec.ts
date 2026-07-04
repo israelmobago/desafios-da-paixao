@@ -10,16 +10,13 @@ test.describe('Entradas estranhas — Login', () => {
     const input = page.getByRole('textbox', { name: /e-mail/i })
     await input.fill(longEmail)
 
-    // Se o HTML5 bloqueou, o formulário não submete e o input permanece visível
-    // Se chegou na API, deve receber resposta (ok ou erro — não crash)
-    await page.route('/api/auth/send-link', (route) =>
-      route.fulfill({ status: 400, body: JSON.stringify({ error: 'E-mail inválido' }) })
-    )
+    // Senha (required) vazia + type=email fazem o HTML5 bloquear o submit.
     await page.getByRole('button', { name: /entrar/i }).click()
 
-    // A página não deve crashar — deve continuar mostrando o formulário ou um erro
+    // A página não deve crashar nem redirecionar — o formulário permanece.
     await expect(page.locator('body')).toBeVisible()
-    await expect(input.or(page.getByRole('alert'))).toBeVisible()
+    await expect(input).toBeVisible()
+    await expect(page).toHaveURL(/\/login/)
   })
 
   test('e-mail com payload XSS não executa script e mostra erro ou rejeita', async ({ page }) => {

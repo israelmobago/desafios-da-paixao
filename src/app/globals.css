@@ -63,9 +63,9 @@
 :root {
   --radius: 0.875rem;
 
-  /* Marca (paleta das referências GitHub/Linear; roxo = familiar tipo Nubank) */
-  --brand: #8250df;
-  --brand-2: #0969da;
+  /* Marca (paleta romântica sóbria: rosa-vinho + magenta) */
+  --brand: #c2185b;
+  --brand-2: #8b2c8f;
   --brand-3: #e85aad;
 
   /* Status semânticos (contraste alto p/ público 35+) */
@@ -83,33 +83,33 @@
   --popover: #ffffff;
   --popover-foreground: #1a1a1a;
 
-  /* CTA primário = roxo da marca (Nubank-like, familiar ao público) */
+  /* CTA primário = rosa-vinho da marca */
   --primary: var(--brand);
   --primary-foreground: #ffffff;
-  --secondary: #f4f2fb;
+  --secondary: #fbf0f5;
   --secondary-foreground: #1a1a1a;
-  --muted: #f4f4f6;
+  --muted: #f6f2f4;
   --muted-foreground: #6b6b6b;
-  --accent: #f4f2fb;
+  --accent: #fbf0f5;
   --accent-foreground: var(--brand);
   --destructive: var(--danger);
-  --border: rgba(20, 20, 40, 0.08);
-  --input: rgba(20, 20, 40, 0.12);
-  --ring: rgba(130, 80, 223, 0.45);
+  --border: rgba(40, 20, 30, 0.08);
+  --input: rgba(40, 20, 30, 0.12);
+  --ring: rgba(194, 24, 91, 0.40);
 
   /* Glass real */
   --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(20, 20, 40, 0.07);
+  --glass-border: rgba(40, 20, 30, 0.07);
   --glass-highlight: rgba(255, 255, 255, 0.85);
-  --glass-shadow: rgba(30, 20, 70, 0.10);
+  --glass-shadow: rgba(70, 20, 45, 0.10);
 
   /* Mesh de fundo + partículas */
-  --glow-1: rgba(130, 80, 223, 0.10);
-  --glow-2: rgba(9, 105, 218, 0.08);
-  --glow-3: rgba(232, 90, 173, 0.06);
-  --particle-a: rgba(130, 80, 223, 0.22);
-  --particle-b: rgba(9, 105, 218, 0.18);
-  --particle-c: rgba(232, 90, 173, 0.16);
+  --glow-1: rgba(194, 24, 91, 0.10);
+  --glow-2: rgba(139, 44, 143, 0.08);
+  --glow-3: rgba(232, 90, 173, 0.07);
+  --particle-a: rgba(194, 24, 91, 0.20);
+  --particle-b: rgba(139, 44, 143, 0.16);
+  --particle-c: rgba(232, 90, 173, 0.18);
 
   /* Charts */
   --chart-1: var(--brand);
@@ -123,7 +123,7 @@
   --sidebar-foreground: #1a1a1a;
   --sidebar-primary: var(--brand);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f4f2fb;
+  --sidebar-accent: #fbf0f5;
   --sidebar-accent-foreground: var(--brand);
   --sidebar-border: rgba(20, 20, 40, 0.07);
   --sidebar-ring: var(--ring);
@@ -131,8 +131,8 @@
 
 /* ---------- DARK (via toggle) ---------- */
 .dark {
-  --brand: #a883f0;
-  --brand-2: #4a9eff;
+  --brand: #f06a9e;
+  --brand-2: #c78fdb;
   --brand-3: #f07ac0;
 
   --success: #3fb950;
@@ -150,27 +150,27 @@
 
   --primary: var(--brand);
   --primary-foreground: #14101f;
-  --secondary: #1e1e27;
+  --secondary: #271e24;
   --secondary-foreground: #f5f5f7;
-  --muted: #1e1e27;
+  --muted: #271e24;
   --muted-foreground: #a1a1aa;
-  --accent: #241f33;
+  --accent: #33202b;
   --accent-foreground: var(--brand);
   --destructive: var(--danger);
   --border: rgba(255, 255, 255, 0.10);
   --input: rgba(255, 255, 255, 0.14);
-  --ring: rgba(168, 131, 240, 0.55);
+  --ring: rgba(240, 106, 158, 0.50);
 
   --glass-bg: rgba(255, 255, 255, 0.05);
   --glass-border: rgba(255, 255, 255, 0.10);
   --glass-highlight: rgba(255, 255, 255, 0.08);
   --glass-shadow: rgba(0, 0, 0, 0.55);
 
-  --glow-1: rgba(130, 80, 223, 0.22);
-  --glow-2: rgba(9, 105, 218, 0.18);
-  --glow-3: rgba(232, 90, 173, 0.14);
-  --particle-a: rgba(168, 131, 240, 0.35);
-  --particle-b: rgba(74, 158, 255, 0.30);
+  --glow-1: rgba(240, 106, 158, 0.20);
+  --glow-2: rgba(199, 143, 219, 0.16);
+  --glow-3: rgba(240, 122, 192, 0.14);
+  --particle-a: rgba(240, 106, 158, 0.32);
+  --particle-b: rgba(199, 143, 219, 0.28);
   --particle-c: rgba(240, 122, 192, 0.28);
 
   --chart-1: var(--brand);
@@ -183,7 +183,7 @@
   --sidebar-foreground: #f5f5f7;
   --sidebar-primary: var(--brand);
   --sidebar-primary-foreground: #14101f;
-  --sidebar-accent: #241f33;
+  --sidebar-accent: #33202b;
   --sidebar-accent-foreground: var(--brand);
   --sidebar-border: rgba(255, 255, 255, 0.10);
   --sidebar-ring: var(--ring);

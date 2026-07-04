@@ -21,8 +21,9 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  title: "8D Boilerplate",
-  description: "Boilerplate Next.js + Supabase + Prisma para novos apps",
+  title: "Desafios da Paixão",
+  description:
+    "Micro-desafios de conversa para se comunicar com mais segurança, leveza e estratégia nas suas relações.",
 };
 
 export default function RootLayout({

@@ -7,11 +7,11 @@ const GRADIENT_STYLE: React.CSSProperties = {
   color: 'transparent',
 }
 
-// Logotipo em gradiente da marca — troque o texto pelo nome do seu app.
+// Logotipo em gradiente da marca.
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn('section-title', className)} style={GRADIENT_STYLE}>
-      App
+      Desafios da Paixão
     </span>
   )
 }

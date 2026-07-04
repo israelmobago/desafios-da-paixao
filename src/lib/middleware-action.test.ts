@@ -9,14 +9,6 @@ describe('getMiddlewareAction', () => {
     expect(getMiddlewareAction(noUser, '/login')).toEqual({ type: 'allow' })
   })
 
-  it('permite /auth/callback sem sessão', () => {
-    expect(getMiddlewareAction(noUser, '/auth/callback')).toEqual({ type: 'allow' })
-  })
-
-  it('permite /api/auth/send-link sem sessão', () => {
-    expect(getMiddlewareAction(noUser, '/api/auth/send-link')).toEqual({ type: 'allow' })
-  })
-
   it('redireciona rota protegida sem sessão para /login', () => {
     expect(getMiddlewareAction(noUser, '/dashboard')).toEqual({ type: 'redirect', to: '/login' })
   })
@@ -32,7 +24,10 @@ describe('getMiddlewareAction', () => {
     })
   })
 
-  it('permite path aninhado /auth/callback/extra (startsWith) sem sessão — é path público', () => {
-    expect(getMiddlewareAction(noUser, '/auth/callback/extra')).toEqual({ type: 'allow' })
+  it('redireciona rota protegida aninhada sem sessão para /login', () => {
+    expect(getMiddlewareAction(noUser, '/biblioteca/saudade')).toEqual({
+      type: 'redirect',
+      to: '/login',
+    })
   })
 })

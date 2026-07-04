@@ -1,0 +1,57 @@
+import type { AreaCard } from './types'
+
+// Navegação da home. No MVP só Diagnóstico, Biblioteca e Gerador estão ativos;
+// o resto aparece como "em breve".
+export const AREAS: AreaCard[] = [
+  {
+    titulo: 'Diagnóstico da Situação',
+    descricao: 'Responda 8 perguntas e descubra se é hora de agir, ter cautela ou não insistir.',
+    href: '/diagnostico',
+    icone: 'Compass',
+    status: 'disponivel',
+  },
+  {
+    titulo: 'Biblioteca de Micro-Desafios',
+    descricao: 'Os 7 micro-desafios de conversa, com passo a passo e frases prontas.',
+    href: '/biblioteca',
+    icone: 'BookHeart',
+    status: 'disponivel',
+  },
+  {
+    titulo: 'Gerador de Frases',
+    descricao: 'Escolha situação, estado, objetivo e tom — receba 3 frases sob medida.',
+    href: '/gerador',
+    icone: 'MessageCircleHeart',
+    status: 'disponivel',
+  },
+  {
+    titulo: 'Diário de Reciprocidade',
+    descricao: 'Registre quem puxa conversa e a qualidade das respostas para enxergar o padrão.',
+    icone: 'NotebookPen',
+    status: 'em-breve',
+  },
+  {
+    titulo: 'Checklist antes de enviar',
+    descricao: 'Sete perguntas rápidas para saber se a mensagem sai por estratégia ou ansiedade.',
+    icone: 'ListChecks',
+    status: 'em-breve',
+  },
+  {
+    titulo: 'Plano de 7 Dias',
+    descricao: 'Uma trilha diária: diagnóstico, ajuste de postura, primeiros micro-desafios e decisão.',
+    icone: 'CalendarDays',
+    status: 'em-breve',
+  },
+  {
+    titulo: 'Trilhas por Situação',
+    descricao: 'Ele sumiu, reconquistar o ex, algo casual, relação fria e despertar interesse.',
+    icone: 'Route',
+    status: 'em-breve',
+  },
+  {
+    titulo: 'Segurança Emocional',
+    descricao: 'Quando não insistir e a diferença entre estratégia e manipulação.',
+    icone: 'ShieldCheck',
+    status: 'em-breve',
+  },
+]
