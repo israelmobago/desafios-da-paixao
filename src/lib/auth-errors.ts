@@ -18,6 +18,13 @@ export function authError(rawMessage: string): AuthError {
     return { status: 401, message: 'E-mail ou senha incorretos.' }
   }
 
+  if (m.includes('already registered') || m.includes('already been registered') || m.includes('already exists')) {
+    return {
+      status: 409,
+      message: 'Não foi possível criar a conta. Se você já tem cadastro, faça login.',
+    }
+  }
+
   return {
     status: 500,
     message: 'Não foi possível concluir agora. Tente novamente em instantes.',

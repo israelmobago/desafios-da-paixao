@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { z } from 'zod'
-import { parseFormData, loginSchema, MIN_PASSWORD_LENGTH } from './validation'
+import { parseFormData, loginSchema, signupSchema, MIN_PASSWORD_LENGTH } from './validation'
 
 function fd(fields: Record<string, string>): FormData {
   const f = new FormData()
@@ -49,5 +49,27 @@ describe('loginSchema', () => {
   it('rejeita campos ausentes', () => {
     expect(parseFormData(loginSchema, fd({ email: 'admin@admin.com' })).ok).toBe(false)
     expect(parseFormData(loginSchema, fd({ password: 'segredo123' })).ok).toBe(false)
+  })
+})
+
+describe('signupSchema', () => {
+  const valido = { email: 'nova@user.com', password: 'segredo123', consent: 'on' }
+
+  it('aceita cadastro com consentimento marcado', () => {
+    const r = parseFormData(signupSchema, fd(valido))
+    expect(r.ok && r.data.email).toBe('nova@user.com')
+  })
+
+  it('rejeita quando o consentimento não foi marcado', () => {
+    const r = parseFormData(signupSchema, fd({ email: valido.email, password: valido.password }))
+    expect(r).toEqual({
+      ok: false,
+      error: 'É preciso aceitar os termos e a política de privacidade.',
+    })
+  })
+
+  it('rejeita e-mail inválido e senha curta', () => {
+    expect(parseFormData(signupSchema, fd({ ...valido, email: 'x' })).ok).toBe(false)
+    expect(parseFormData(signupSchema, fd({ ...valido, password: 'curta' })).ok).toBe(false)
   })
 })

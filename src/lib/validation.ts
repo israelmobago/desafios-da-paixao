@@ -30,3 +30,18 @@ export const loginSchema = z.object({
 })
 
 export type LoginCredentials = z.infer<typeof loginSchema>
+
+// Cadastro grátis: mesmas credenciais + consentimento explícito (LGPD). O
+// checkbox envia "on" quando marcado e some quando não — o refine exige "on".
+export const signupSchema = z
+  .object({
+    email: z.string().trim().toLowerCase().email(),
+    password: z.string().min(MIN_PASSWORD_LENGTH),
+    consent: z.string().optional(),
+  })
+  .refine((d) => d.consent === 'on', {
+    message: 'É preciso aceitar os termos e a política de privacidade.',
+    path: ['consent'],
+  })
+
+export type SignupInput = z.infer<typeof signupSchema>
