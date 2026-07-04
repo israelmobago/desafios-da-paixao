@@ -27,8 +27,9 @@ export const AREAS: AreaCard[] = [
   {
     titulo: 'Diário de Reciprocidade',
     descricao: 'Registre quem puxa conversa e a qualidade das respostas para enxergar o padrão.',
+    href: '/diario',
     icone: 'NotebookPen',
-    status: 'em-breve',
+    status: 'disponivel',
   },
   {
     titulo: 'Checklist antes de enviar',
