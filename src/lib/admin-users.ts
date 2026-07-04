@@ -1,5 +1,5 @@
 import { isValidEmail } from './auth'
-import { MIN_PASSWORD_LENGTH } from './login'
+import { MIN_PASSWORD_LENGTH } from './validation'
 
 export type CreateUserInput = { email: string; password: string }
 

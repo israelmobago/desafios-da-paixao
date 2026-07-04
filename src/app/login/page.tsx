@@ -8,7 +8,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { Wordmark } from '@/components/ui/wordmark'
 import { loginWithPassword, type LoginState } from './actions'
 
-const initial: LoginState = { status: 'idle' }
+const initial: LoginState = { ok: true, data: undefined }
 
 export default function LoginPage() {
   const [state, action, pending] = useActionState(loginWithPassword, initial)
@@ -61,9 +61,9 @@ export default function LoginPage() {
             />
           </div>
 
-          {state.status === 'error' && state.message && (
+          {!state.ok && (
             <p className="text-sm text-destructive" role="alert">
-              {state.message}
+              {state.error}
             </p>
           )}
 

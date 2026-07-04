@@ -3,12 +3,14 @@
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
-import { parseLoginCredentials } from '@/lib/login'
+import { parseFormData, loginSchema } from '@/lib/validation'
+import { err, type ActionResult } from '@/lib/action-result'
 import { authError } from '@/lib/auth-errors'
 import { getPostAuthRedirect } from '@/lib/auth'
 import { checkRateLimit, type RateLimitStore } from '@/lib/rate-limit'
 
-export type LoginState = { status: 'idle' | 'error'; message?: string }
+// Estado do form de login: ActionResult sem payload (redireciona no sucesso).
+export type LoginState = ActionResult
 
 // Throttle best-effort por instância (IP+e-mail) contra brute force de senha.
 const rateStore: RateLimitStore = new Map()
@@ -19,25 +21,23 @@ export async function loginWithPassword(
   _prev: LoginState,
   formData: FormData,
 ): Promise<LoginState> {
-  const parsed = parseLoginCredentials(formData)
-  if (!parsed) {
-    return { status: 'error', message: 'Informe um e-mail válido e uma senha de ao menos 8 caracteres.' }
+  const parsed = parseFormData(loginSchema, formData)
+  if (!parsed.ok) {
+    return err('Informe um e-mail válido e uma senha de ao menos 8 caracteres.')
   }
+  const { email, password } = parsed.data
 
   const hdrs = await headers()
   const ip = hdrs.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
-  const rl = checkRateLimit(rateStore, `${ip}:${parsed.email}`, Date.now(), RATE_LIMIT, RATE_WINDOW_MS)
+  const rl = checkRateLimit(rateStore, `${ip}:${email}`, Date.now(), RATE_LIMIT, RATE_WINDOW_MS)
   if (!rl.allowed) {
-    return { status: 'error', message: 'Muitas tentativas. Aguarde alguns minutos e tente novamente.' }
+    return err('Muitas tentativas. Aguarde alguns minutos e tente novamente.')
   }
 
   const supabase = await createClient()
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: parsed.email,
-    password: parsed.password,
-  })
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
   if (error) {
-    return { status: 'error', message: authError(error.message).message }
+    return err(authError(error.message).message)
   }
 
   redirect(getPostAuthRedirect(data.user))
