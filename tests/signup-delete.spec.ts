@@ -20,7 +20,8 @@ test('cadastra, entra, exclui a conta e não consegue mais logar', async ({ page
   await page.getByRole('button', { name: /menu do usuário/i }).click()
   await page.getByRole('link', { name: /minha conta/i }).click()
   await expect(page).toHaveURL(/\/conta/)
-  await expect(page.getByText(email)).toBeVisible()
+  // o e-mail aparece no header e na página; escopar no main evita ambiguidade
+  await expect(page.getByRole('main').getByText(email)).toBeVisible()
 
   // 3. Excluir conta: revela confirmação, marca ciência, confirma → landing
   await page.getByRole('button', { name: /excluir minha conta/i }).click()
