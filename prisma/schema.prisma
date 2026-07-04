@@ -8,9 +8,51 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-// Placeholder — o Prisma Client não gera sem nenhum model. Substitua por seus
-// models reais e rode `pnpm prisma migrate dev --name init`.
-model Example {
-  id        String   @id @default(cuid())
-  createdAt DateTime @default(now())
+// Fundação de dados por usuário. Invariante de segurança (ver memória
+// decisoes-arquitetura): Prisma conecta como superusuário → RLS é ignorada.
+// A autorização real é `src/server` derivando `userId` da sessão (requireUser)
+// e incluindo `userId` em todo `where`. `userId` = UUID de `auth.users`; não há
+// FK cross-schema com Prisma, por isso indexamos e tratamos órfãos no delete.
+
+/// Quem puxou a conversa em um registro do Diário de Reciprocidade.
+enum ReciprocityInitiator {
+  ELA
+  ELE
+}
+
+/// Qualidade percebida da resposta/reciprocidade no registro.
+enum ReciprocityQuality {
+  POSITIVA
+  NEUTRA
+  NEGATIVA
+}
+
+/// Um registro do Diário de Reciprocidade (Área 5). Dado sensível (LGPD):
+/// minimizar — `nota` é opcional e curta; nunca logar seu conteúdo.
+model ReciprocityEntry {
+  id         String               @id @default(cuid())
+  userId     String
+  occurredOn DateTime             @db.Date
+  initiator  ReciprocityInitiator
+  quality    ReciprocityQuality
+  nota       String?
+  createdAt  DateTime             @default(now())
+  updatedAt  DateTime             @updatedAt
+
+  @@index([userId, occurredOn])
+}
+
+/// Progresso do Plano de 7 Dias (Área 5). `@@unique([userId, day])` garante
+/// upsert idempotente por dia.
+model SevenDayProgress {
+  id          String    @id @default(cuid())
+  userId      String
+  day         Int
+  completed   Boolean   @default(false)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([userId, day])
+  @@index([userId])
 }
