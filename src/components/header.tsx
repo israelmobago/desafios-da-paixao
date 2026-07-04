@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect, useTransition } from 'react'
 import Link from 'next/link'
-import { UserCircle, LogOut, Users } from 'lucide-react'
+import { UserCircle, LogOut, Users, Settings } from 'lucide-react'
 import { signOut } from '@/lib/auth-actions'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Wordmark } from '@/components/ui/wordmark'
@@ -56,6 +56,15 @@ export function Header({ userEmail, isAdmin }: HeaderProps) {
               <div className="block sm:hidden border-b border-border px-3 py-2">
                 <p className="truncate text-[12px] text-muted-foreground">{userEmail}</p>
               </div>
+
+              <Link
+                href="/conta"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2 px-3 py-2 text-[13px] hover:bg-brand/10 transition-colors"
+              >
+                <Settings className="h-4 w-4 text-brand" />
+                Minha conta
+              </Link>
 
               {isAdmin && (
                 <Link
