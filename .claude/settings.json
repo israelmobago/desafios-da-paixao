@@ -1,5 +1,5 @@
 {
-  "$comment": "Deny/ask-list de segurança do agente (Akita: AI Agents - Garantindo a Proteção do seu Sistema). Committed e versionado; vale em qualquer máquina/SO ao abrir este projeto. settings.local.json complementa com allow-list local (gitignored).",
+  "$comment": "Deny/ask/allow-list de segurança do agente (Akita: AI Agents - Garantindo a Proteção do seu Sistema). Committed e versionado; vale em qualquer máquina/SO ao abrir este projeto. `allow` cobre operações git locais e sem rede (add/commit) para não interromper o fluxo; push/rebase/rm seguem em `ask`. Padrões usam sintaxe de prefixo com dois-pontos: `Bash(git add:*)`, não `Bash(git add *)`. settings.local.json complementa com allow-list local (gitignored).",
   "hooks": {
     "Stop": [
       {
@@ -29,10 +29,13 @@
       "Bash(rm:*)",
       "Bash(git push:*)",
       "Bash(git rebase:*)",
-      "Bash(git commit:*)",
       "Bash(docker run:*)",
       "Bash(docker exec:*)",
       "Bash(supabase db push:*)"
+    ],
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ]
   }
 }
