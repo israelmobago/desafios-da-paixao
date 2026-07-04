@@ -7,6 +7,17 @@ const supabaseConnect = supabaseHost
   ? ` https://${supabaseHost} wss://${supabaseHost}`
   : "";
 
+// Host de ingest do Sentry (derivado do DSN em build time) — só entra no
+// connect-src quando o Sentry está configurado. Regra: toda feature que puxa
+// terceiro (vídeo, analytics, error-tracking) ajusta a CSP no mesmo PR.
+const sentryDsn = process.env.NEXT_PUBLIC_SENTRY_DSN ?? "";
+let sentryConnect = "";
+try {
+  if (sentryDsn) sentryConnect = ` https://${new URL(sentryDsn).host}`;
+} catch {
+  // DSN malformado — não quebra o build; só não estende a CSP.
+}
+
 // 'unsafe-inline'/'unsafe-eval' em script-src são necessários para o runtime do
 // Next (e eval no dev). Endurecer com nonces é hardening futuro; frame-ancestors
 // 'none' + X-Frame-Options já protegem contra clickjacking.
@@ -16,10 +27,12 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self'${supabaseConnect}`,
+  `connect-src 'self'${supabaseConnect}${sentryConnect}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
+  // Embeds de vídeo (Fase 2) adicionam o host do provider aqui; hoje só 'self'.
+  "frame-src 'self'",
   "frame-ancestors 'none'",
   "upgrade-insecure-requests",
 ].join("; ");
