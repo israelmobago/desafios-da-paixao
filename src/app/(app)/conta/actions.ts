@@ -12,7 +12,9 @@ export type DeleteAccountState = ActionResult
 export async function deleteAccountAction(): Promise<DeleteAccountState> {
   try {
     await deleteOwnAccount()
-  } catch {
+  } catch (e) {
+    // Observabilidade sem PII: só a mensagem do erro, nunca dados do usuário.
+    console.error('deleteOwnAccount falhou:', e instanceof Error ? e.message : e)
     return err('Não foi possível excluir a conta agora. Tente novamente em instantes.')
   }
 
