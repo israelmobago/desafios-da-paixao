@@ -7,10 +7,9 @@ import { deleteOwnAccount } from '@/server/account'
 
 export type DeleteAccountState = ActionResult
 
-export async function deleteAccountAction(
-  _prev: DeleteAccountState,
-  _formData: FormData,
-): Promise<DeleteAccountState> {
+// Sem input: o alvo da exclusão é sempre o usuário da sessão (deleteOwnAccount).
+// Assinatura sem parâmetros é compatível com useActionState.
+export async function deleteAccountAction(): Promise<DeleteAccountState> {
   try {
     await deleteOwnAccount()
   } catch {
