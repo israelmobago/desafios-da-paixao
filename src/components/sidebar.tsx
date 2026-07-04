@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Home, Compass, BookHeart, MessageCircleHeart } from 'lucide-react'
+import { Home, Compass, BookHeart, MessageCircleHeart, ListChecks } from 'lucide-react'
 
 // Adicione novos itens aqui conforme as features do app crescem.
 const NAV = [
@@ -10,6 +10,7 @@ const NAV = [
   { href: '/diagnostico', label: 'Diagnóstico', icon: Compass },
   { href: '/biblioteca', label: 'Biblioteca', icon: BookHeart },
   { href: '/gerador', label: 'Gerador', icon: MessageCircleHeart },
+  { href: '/checklist', label: 'Checklist', icon: ListChecks },
 ]
 
 export function Sidebar() {
