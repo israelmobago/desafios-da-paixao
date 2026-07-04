@@ -19,6 +19,20 @@ jobs:
   quality:
     name: Lint, Typecheck, Test, Build
     runs-on: ubuntu-latest
+    # Postgres efêmero só para o drift-check das migrations (shadow DB). Nenhum
+    # dado real — some ao fim do job.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
@@ -33,6 +47,19 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm prisma generate
+
+      # Falha se o schema divergir das migrations comitadas (schema editado sem
+      # gerar migration, ou vice-versa). Replay das migrations no shadow DB.
+      - name: Validar migrations vs schema (sem drift)
+        run: >-
+          pnpm prisma migrate diff
+          --from-migrations ./prisma/migrations
+          --to-schema-datamodel ./prisma/schema.prisma
+          --shadow-database-url "postgresql://postgres:postgres@localhost:5432/postgres"
+          --exit-code
+        env:
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/postgres"
+          DIRECT_URL: "postgresql://postgres:postgres@localhost:5432/postgres"
 
       - name: Lint
         run: pnpm lint
