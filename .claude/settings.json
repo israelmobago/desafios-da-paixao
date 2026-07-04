@@ -1,0 +1,38 @@
+{
+  "$comment": "Deny/ask-list de segurança do agente (Akita: AI Agents - Garantindo a Proteção do seu Sistema). Committed e versionado; vale em qualquer máquina/SO ao abrir este projeto. settings.local.json complementa com allow-list local (gitignored).",
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'stale=$(git -C /home/israel/www/8d-boilerplate worktree list 2>/dev/null | grep \"\\.claude/worktrees/\"); if [ -n \"$stale\" ]; then echo \"[CI] Branches com trabalho nao integrado ao main:\"; echo \"$stale\"; echo \"Integrar ao main assim que os testes passarem (Regra 2 + Regra 5).\"; fi'"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Agent(Explore)",
+      "Agent(general-purpose)",
+      "Bash(rm -rf:*)",
+      "Bash(rm -r:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean -fd:*)",
+      "Bash(docker rm:*)",
+      "Bash(docker rmi:*)",
+      "Bash(supabase db reset:*)"
+    ],
+    "ask": [
+      "Bash(rm:*)",
+      "Bash(git push:*)",
+      "Bash(git rebase:*)",
+      "Bash(git commit:*)",
+      "Bash(docker run:*)",
+      "Bash(docker exec:*)",
+      "Bash(supabase db push:*)"
+    ]
+  }
+}
