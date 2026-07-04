@@ -1,6 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import { z } from 'zod'
-import { parseFormData, loginSchema, signupSchema, MIN_PASSWORD_LENGTH } from './validation'
+import {
+  parseFormData,
+  loginSchema,
+  signupSchema,
+  reciprocityEntrySchema,
+  MIN_PASSWORD_LENGTH,
+} from './validation'
 
 function fd(fields: Record<string, string>): FormData {
   const f = new FormData()
@@ -71,5 +77,24 @@ describe('signupSchema', () => {
   it('rejeita e-mail inválido e senha curta', () => {
     expect(parseFormData(signupSchema, fd({ ...valido, email: 'x' })).ok).toBe(false)
     expect(parseFormData(signupSchema, fd({ ...valido, password: 'curta' })).ok).toBe(false)
+  })
+})
+
+describe('reciprocityEntrySchema', () => {
+  it('aceita uma entrada válida com nota vazia', () => {
+    const r = parseFormData(
+      reciprocityEntrySchema,
+      fd({ initiator: 'ELE', quality: 'POSITIVA', nota: '' }),
+    )
+    expect(r.ok).toBe(true)
+  })
+
+  it('aceita sem o campo nota', () => {
+    expect(parseFormData(reciprocityEntrySchema, fd({ initiator: 'ELA', quality: 'NEGATIVA' })).ok).toBe(true)
+  })
+
+  it('rejeita initiator/quality fora do enum', () => {
+    expect(parseFormData(reciprocityEntrySchema, fd({ initiator: 'X', quality: 'POSITIVA' })).ok).toBe(false)
+    expect(parseFormData(reciprocityEntrySchema, fd({ initiator: 'ELA', quality: 'OTIMA' })).ok).toBe(false)
   })
 })
