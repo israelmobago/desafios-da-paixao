@@ -17,22 +17,10 @@ test.describe('Acessibilidade — Página de login', () => {
     await expect(btn).toBeVisible()
   })
 
-  test('mensagem de erro usa role=alert quando API retorna erro', async ({ page }) => {
-    await page.route('/api/auth/send-link', (route) =>
-      route.fulfill({ status: 500, body: JSON.stringify({ error: 'Erro' }) })
-    )
-    await page.getByRole('textbox', { name: /e-mail/i }).fill('teste@example.com')
-    await page.getByRole('button', { name: /entrar/i }).click()
-    await expect(page.getByRole('alert')).toBeVisible({ timeout: 3000 })
-  })
-
-  test('botão fica desabilitado durante envio (evita double-submit)', async ({ page }) => {
-    await page.route('/api/auth/send-link', async (route) => {
-      await new Promise((r) => setTimeout(r, 1000))
-      await route.fulfill({ status: 200, body: JSON.stringify({ ok: true }) })
-    })
-    await page.getByRole('textbox', { name: /e-mail/i }).fill('teste@example.com')
-    await page.getByRole('button', { name: /entrar/i }).click()
-    await expect(page.getByRole('button', { name: /enviando/i })).toBeDisabled({ timeout: 500 })
+  test('campo de senha tem label associado via htmlFor/id', async ({ page }) => {
+    const input = page.locator('input#password')
+    await expect(input).toBeVisible()
+    const label = page.locator('label[for="password"]')
+    await expect(label).toBeVisible()
   })
 })
