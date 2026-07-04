@@ -45,3 +45,14 @@ export const signupSchema = z
   })
 
 export type SignupInput = z.infer<typeof signupSchema>
+
+// Nova entrada do Diário de Reciprocidade. `occurredOn` é definido no servidor
+// (hoje) — minimização: o form só coleta quem puxou, a qualidade e uma nota
+// curta opcional (dado sensível).
+export const reciprocityEntrySchema = z.object({
+  initiator: z.enum(['ELA', 'ELE']),
+  quality: z.enum(['POSITIVA', 'NEUTRA', 'NEGATIVA']),
+  nota: z.string().trim().max(280).optional(),
+})
+
+export type ReciprocityEntryInput = z.infer<typeof reciprocityEntrySchema>

@@ -7,7 +7,7 @@ import { AREAS } from './areas'
 
 // Rotas que realmente existem no app hoje. Ao adicionar uma tela nova, some-a
 // aqui junto com o `href` correspondente em AREAS.
-const ROTAS_EXISTENTES = new Set(['/diagnostico', '/biblioteca', '/gerador', '/checklist'])
+const ROTAS_EXISTENTES = new Set(['/diagnostico', '/biblioteca', '/gerador', '/checklist', '/diario'])
 
 describe('micro-desafios', () => {
   it('tem 7 micro-desafios (Biblioteca da Área 3)', () => {
