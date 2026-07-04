@@ -5,6 +5,7 @@ import {
   loginSchema,
   signupSchema,
   reciprocityEntrySchema,
+  planoToggleSchema,
   MIN_PASSWORD_LENGTH,
 } from './validation'
 
@@ -96,5 +97,26 @@ describe('reciprocityEntrySchema', () => {
   it('rejeita initiator/quality fora do enum', () => {
     expect(parseFormData(reciprocityEntrySchema, fd({ initiator: 'X', quality: 'POSITIVA' })).ok).toBe(false)
     expect(parseFormData(reciprocityEntrySchema, fd({ initiator: 'ELA', quality: 'OTIMA' })).ok).toBe(false)
+  })
+})
+
+describe('planoToggleSchema', () => {
+  it('aceita um dia válido e converte completed para booleano', () => {
+    const r = parseFormData(planoToggleSchema, fd({ day: '3', completed: 'true' }))
+    expect(r).toEqual({ ok: true, data: { day: 3, completed: true } })
+  })
+
+  it('converte completed "false" para booleano', () => {
+    const r = parseFormData(planoToggleSchema, fd({ day: '1', completed: 'false' }))
+    expect(r.ok && r.data.completed).toBe(false)
+  })
+
+  it('rejeita dia fora do intervalo 1..7', () => {
+    expect(parseFormData(planoToggleSchema, fd({ day: '0', completed: 'true' })).ok).toBe(false)
+    expect(parseFormData(planoToggleSchema, fd({ day: '8', completed: 'true' })).ok).toBe(false)
+  })
+
+  it('rejeita completed fora de "true"/"false"', () => {
+    expect(parseFormData(planoToggleSchema, fd({ day: '2', completed: 'sim' })).ok).toBe(false)
   })
 })
