@@ -16,9 +16,11 @@ test.describe('História: visitante sem sessão não acessa área de membros', (
     })
   }
 
-  test('a raiz / redireciona para /login sem sessão', async ({ page }) => {
+  test('a raiz / é pública e mostra a landing sem sessão', async ({ page }) => {
     await page.goto('/')
-    await expect(page).toHaveURL(/\/login/)
+    await expect(page).toHaveURL('/')
+    await expect(page.getByRole('link', { name: /criar conta grátis/i })).toBeVisible()
+    await expect(page.getByRole('link', { name: /já tenho conta/i })).toBeVisible()
   })
 })
 

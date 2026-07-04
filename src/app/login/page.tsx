@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -8,7 +9,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { Wordmark } from '@/components/ui/wordmark'
 import { loginWithPassword, type LoginState } from './actions'
 
-const initial: LoginState = { status: 'idle' }
+const initial: LoginState = { ok: true, data: undefined }
 
 export default function LoginPage() {
   const [state, action, pending] = useActionState(loginWithPassword, initial)
@@ -61,9 +62,9 @@ export default function LoginPage() {
             />
           </div>
 
-          {state.status === 'error' && state.message && (
+          {!state.ok && (
             <p className="text-sm text-destructive" role="alert">
-              {state.message}
+              {state.error}
             </p>
           )}
 
@@ -76,6 +77,13 @@ export default function LoginPage() {
             {pending ? 'Entrando…' : 'Entrar'}
           </Button>
         </form>
+
+        <p className="mt-6 text-center text-[13px] text-muted-foreground">
+          Ainda não tem conta?{' '}
+          <Link href="/cadastro" className="text-brand underline underline-offset-2">
+            Criar conta grátis
+          </Link>
+        </p>
       </div>
     </main>
   )

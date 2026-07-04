@@ -19,6 +19,13 @@ describe('authError', () => {
     expect(r.message).toBe('E-mail ou senha incorretos.')
   })
 
+  it('mapeia e-mail já cadastrado para 409 orientando login (sem vazar inglês)', () => {
+    const r = authError('A user with this email address has already been registered')
+    expect(r.status).toBe(409)
+    expect(r.message).toMatch(/faça login/i)
+    expect(r.message).not.toMatch(/registered/i)
+  })
+
   it('mapeia erro desconhecido para 500 + mensagem amigável sem detalhes internos', () => {
     const r = authError('some upstream failure xyz')
     expect(r.status).toBe(500)
