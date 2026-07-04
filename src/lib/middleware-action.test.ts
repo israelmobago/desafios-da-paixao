@@ -30,4 +30,25 @@ describe('getMiddlewareAction', () => {
       to: '/login',
     })
   })
+
+  it.each(['/', '/cadastro', '/privacidade', '/termos'])(
+    'permite a rota pública %s sem sessão',
+    (path) => {
+      expect(getMiddlewareAction(noUser, path)).toEqual({ type: 'allow' })
+    },
+  )
+
+  it.each(['/', '/cadastro'])(
+    'redireciona a rota de entrada %s para /dashboard quando autenticado',
+    (path) => {
+      expect(getMiddlewareAction(user, path)).toEqual({ type: 'redirect', to: '/dashboard' })
+    },
+  )
+
+  it.each(['/privacidade', '/termos'])(
+    'permite a página legal %s mesmo autenticado',
+    (path) => {
+      expect(getMiddlewareAction(user, path)).toEqual({ type: 'allow' })
+    },
+  )
 })
