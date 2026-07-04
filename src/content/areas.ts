@@ -33,8 +33,9 @@ export const AREAS: AreaCard[] = [
   {
     titulo: 'Checklist antes de enviar',
     descricao: 'Sete perguntas rápidas para saber se a mensagem sai por estratégia ou ansiedade.',
+    href: '/checklist',
     icone: 'ListChecks',
-    status: 'em-breve',
+    status: 'disponivel',
   },
   {
     titulo: 'Plano de 7 Dias',
