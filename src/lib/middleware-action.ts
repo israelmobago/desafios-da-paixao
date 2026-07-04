@@ -5,7 +5,7 @@ export type MiddlewareAction = { type: 'allow' } | { type: 'redirect'; to: strin
 
 // Rotas acessíveis sem sessão. Adicione aqui novas rotas públicas (ex.: um
 // webhook de pagamento — servidores externos não têm sessão de usuário).
-const PUBLIC_PATHS = ['/login', '/auth/callback', '/api/auth/send-link']
+const PUBLIC_PATHS = ['/login']
 
 export function getMiddlewareAction(user: AuthUser, pathname: string): MiddlewareAction {
   const isPublic = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(p + '/'))
