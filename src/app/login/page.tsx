@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -76,6 +77,13 @@ export default function LoginPage() {
             {pending ? 'Entrando…' : 'Entrar'}
           </Button>
         </form>
+
+        <p className="mt-6 text-center text-[13px] text-muted-foreground">
+          Ainda não tem conta?{' '}
+          <Link href="/cadastro" className="text-brand underline underline-offset-2">
+            Criar conta grátis
+          </Link>
+        </p>
       </div>
     </main>
   )
