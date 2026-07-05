@@ -34,6 +34,25 @@ export interface DiaPlano {
   tarefa: string
 }
 
+/** Um passo de uma trilha (Área 4): leva a uma tela que já existe no app. */
+export interface PassoTrilha {
+  titulo: string
+  descricao: string
+  /** rota destino: rota fixa (ex.: /diagnostico) ou /biblioteca/<slug>. */
+  href: string
+}
+
+/** Uma trilha por situação (Área 4): sequência guiada de passos. */
+export interface Trilha {
+  /** slug estável usado na URL /trilhas/[slug]. */
+  slug: string
+  /** rótulo curto da situação (ex.: "Ele sumiu"). */
+  situacao: string
+  nome: string
+  resumo: string
+  passos: PassoTrilha[]
+}
+
 /** Card de navegação da home (Áreas do app). */
 export interface AreaCard {
   titulo: string
