@@ -95,7 +95,10 @@ export default function LandingPage() {
           </p>
         </section>
 
-        <footer className="flex items-center justify-center gap-4 text-[13px] text-subtle">
+        <footer className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-subtle">
+          <Link href="/faq" className="inline-flex items-center gap-1 hover:text-foreground">
+            Perguntas frequentes <ArrowRight className="h-3 w-3" />
+          </Link>
           <Link href="/privacidade" className="inline-flex items-center gap-1 hover:text-foreground">
             Privacidade <ArrowRight className="h-3 w-3" />
           </Link>

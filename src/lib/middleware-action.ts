@@ -5,7 +5,7 @@ export type MiddlewareAction = { type: 'allow' } | { type: 'redirect'; to: strin
 
 // Rotas acessíveis sem sessão. Adicione aqui novas rotas públicas (ex.: um
 // webhook de pagamento — servidores externos não têm sessão de usuário).
-const PUBLIC_PATHS = ['/', '/login', '/cadastro', '/privacidade', '/termos']
+const PUBLIC_PATHS = ['/', '/login', '/cadastro', '/privacidade', '/termos', '/faq']
 
 // Portas de entrada: quem já está logado não precisa vê-las — vai ao dashboard.
 // (Páginas legais ficam de fora: são úteis mesmo autenticado.)

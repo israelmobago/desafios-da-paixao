@@ -4,8 +4,10 @@ import { AREAS } from './areas'
 import { PLANO } from './plano'
 import { TRILHAS, getTrilha } from './trilhas'
 import { AULAS, getAula, aulasPorArea } from './aulas'
+import { FAQS } from './faq'
 import { hrefTrilhaValido } from '@/lib/trilhas'
 import { buildEmbedUrl } from '@/lib/video'
+import { agruparFaq } from '@/lib/faq'
 
 // Invariantes do conteúdo estático (§24 do roadmap): previnem link quebrado e
 // dados incompletos sem custo de runtime. Puro — só lê `src/content`.
@@ -181,5 +183,33 @@ describe('AREAS (navegação da home)', () => {
     // como card quando gravadas (com rota); até lá ficam fora de AREAS.
     const emBreve = AREAS.filter((a) => a.status === 'em-breve').map((a) => a.titulo)
     expect(emBreve, `cards em-breve pendurados: ${emBreve.join(', ')}`).toEqual([])
+  })
+})
+
+describe('FAQ', () => {
+  it('tem ids únicos e no formato slug', () => {
+    const ids = FAQS.map((f) => f.id)
+    for (const id of ids) {
+      expect(id).toMatch(/^[a-z0-9-]+$/)
+    }
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('tem pergunta e resposta não-vazias em cada item', () => {
+    for (const f of FAQS) {
+      expect(f.pergunta.trim(), `FAQ "${f.id}" sem pergunta`).not.toBe('')
+      expect(f.resposta.trim(), `FAQ "${f.id}" sem resposta`).not.toBe('')
+    }
+  })
+
+  it('agruparFaq não descarta nenhuma pergunta', () => {
+    const total = agruparFaq(FAQS).reduce((n, g) => n + g.itens.length, 0)
+    expect(total).toBe(FAQS.length)
+  })
+
+  it('cobre o guardrail de marca e a limitação real de senha', () => {
+    const ids = new Set(FAQS.map((f) => f.id))
+    expect(ids.has('quando-nao-insistir'), 'falta a pergunta do "não insistir"').toBe(true)
+    expect(ids.has('esqueci-senha'), 'falta a pergunta da limitação de senha').toBe(true)
   })
 })

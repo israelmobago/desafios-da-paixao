@@ -88,3 +88,15 @@ export interface Lesson {
    * A produção mostra "em breve" para toda aula ainda não gravada. */
   gravada: boolean
 }
+
+/** Categorias da FAQ, na ordem em que aparecem na página. */
+export type FaqCategoria = 'sobre' | 'acesso' | 'privacidade' | 'seguranca'
+
+/** Uma pergunta frequente. Dado estático puro; a tela é burra (§ Regra 1). */
+export interface Faq {
+  /** id estável e único (usado como key e âncora). */
+  id: string
+  categoria: FaqCategoria
+  pergunta: string
+  resposta: string
+}
