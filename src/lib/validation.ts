@@ -56,3 +56,12 @@ export const reciprocityEntrySchema = z.object({
 })
 
 export type ReciprocityEntryInput = z.infer<typeof reciprocityEntrySchema>
+
+// Toggle de um dia do Plano de 7 Dias. O form manda `day` (1..7) e o estado
+// alvo `completed` como "true"/"false" (checkbox/hidden vira string no FormData).
+export const planoToggleSchema = z.object({
+  day: z.coerce.number().int().min(1).max(7),
+  completed: z.enum(['true', 'false']).transform((v) => v === 'true'),
+})
+
+export type PlanoToggleInput = z.infer<typeof planoToggleSchema>

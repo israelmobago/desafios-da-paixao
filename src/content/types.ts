@@ -22,6 +22,18 @@ export interface MicroDesafio {
   respostasSeEle?: { gatilho: string; respostas: string[] }
 }
 
+/** Um dia da trilha do Plano de 7 Dias (Área 5). Dado estático puro. */
+export interface DiaPlano {
+  /** Número do dia, de 1 a 7. */
+  dia: number
+  titulo: string
+  /** Uma linha com o foco do dia (aparece no card). */
+  foco: string
+  descricao: string
+  /** A ação concreta que fecha o dia. */
+  tarefa: string
+}
+
 /** Card de navegação da home (Áreas do app). */
 export interface AreaCard {
   titulo: string

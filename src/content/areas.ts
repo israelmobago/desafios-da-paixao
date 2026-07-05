@@ -41,8 +41,9 @@ export const AREAS: AreaCard[] = [
   {
     titulo: 'Plano de 7 Dias',
     descricao: 'Uma trilha diária: diagnóstico, ajuste de postura, primeiros micro-desafios e decisão.',
+    href: '/plano',
     icone: 'CalendarDays',
-    status: 'em-breve',
+    status: 'disponivel',
   },
   {
     titulo: 'Trilhas por Situação',
