@@ -54,4 +54,11 @@ export const AREAS: AreaCard[] = [
     icone: 'Route',
     status: 'disponivel',
   },
+  {
+    titulo: 'Bônus',
+    descricao: 'Materiais extras: roteiros, guias rápidos e atalhos para aproveitar mais o app.',
+    href: '/bonus',
+    icone: 'Gift',
+    status: 'disponivel',
+  },
 ]

@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   PlayCircle,
   GraduationCap,
+  Gift,
   ArrowRight,
   type LucideIcon,
 } from 'lucide-react'
@@ -30,6 +31,7 @@ const ICONS: Record<string, LucideIcon> = {
   ShieldCheck,
   PlayCircle,
   GraduationCap,
+  Gift,
 }
 
 export const metadata: Metadata = {
