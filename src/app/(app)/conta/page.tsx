@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import { requireUser } from '@/lib/auth-actions'
 import { PageHeading } from '@/components/ui/page-heading'
 import { DeleteAccountForm } from './DeleteAccountForm'
+
+export const metadata: Metadata = {
+  title: 'Minha conta — Desafios da Paixão',
+  description: 'Gerencie seus dados e seu acesso.',
+}
 
 export default async function ContaPage() {
   const user = await requireUser()

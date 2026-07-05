@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import { requireUser } from '@/lib/auth-actions'
 import { PageHeading } from '@/components/ui/page-heading'
 import { GeradorForm } from '@/components/gerador-form'
+
+export const metadata: Metadata = {
+  title: 'Gerador de Frases — Desafios da Paixão',
+  description: 'Escolha situação, estado, objetivo e tom — receba 3 frases sob medida, com orientação de envio.',
+}
 
 export default async function GeradorPage() {
   await requireUser()

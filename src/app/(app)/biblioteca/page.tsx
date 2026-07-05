@@ -1,7 +1,13 @@
+import type { Metadata } from 'next'
 import { requireUser } from '@/lib/auth-actions'
 import { PageHeading } from '@/components/ui/page-heading'
 import { MicroDesafioCard } from '@/components/micro-desafio-card'
 import { MICRO_DESAFIOS } from '@/content/micro-desafios'
+
+export const metadata: Metadata = {
+  title: 'Biblioteca de Micro-Desafios — Desafios da Paixão',
+  description: 'Os 7 micro-desafios de conversa, com passo a passo e frases prontas.',
+}
 
 export default async function BibliotecaPage() {
   await requireUser()
