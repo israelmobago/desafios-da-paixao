@@ -31,7 +31,7 @@ describe('getMiddlewareAction', () => {
     })
   })
 
-  it.each(['/', '/cadastro', '/privacidade', '/termos'])(
+  it.each(['/', '/cadastro', '/privacidade', '/termos', '/faq'])(
     'permite a rota pública %s sem sessão',
     (path) => {
       expect(getMiddlewareAction(noUser, path)).toEqual({ type: 'allow' })
@@ -45,8 +45,8 @@ describe('getMiddlewareAction', () => {
     },
   )
 
-  it.each(['/privacidade', '/termos'])(
-    'permite a página legal %s mesmo autenticado',
+  it.each(['/privacidade', '/termos', '/faq'])(
+    'permite a rota pública não-entrada %s mesmo autenticado',
     (path) => {
       expect(getMiddlewareAction(user, path)).toEqual({ type: 'allow' })
     },
