@@ -77,4 +77,28 @@ mergeia no `main`.
 | US-011 | Trilhas por situação | shipped | [US-011-trilhas.md](US-011-trilhas.md) |
 | US-012 | Admin: criar/deletar usuários | shipped | [US-012-admin-usuarios.md](US-012-admin-usuarios.md) |
 | US-013 | Aulas em vídeo (Slice D) | planned | [US-013-aulas-video.md](US-013-aulas-video.md) |
-| US-014 | Nav mobile + polish (Slice F) | planned | [US-014-nav-polish.md](US-014-nav-polish.md) |
+| US-014 | Navegação mobile + polish (Slice F) | planned | [US-014-nav-polish.md](US-014-nav-polish.md) |
+| US-015 | Landing pública `/` | shipped | [US-015-landing.md](US-015-landing.md) |
+| US-016 | Páginas legais (privacidade + termos) | shipped | [US-016-legais.md](US-016-legais.md) |
+| US-017 | FAQ | planned | [US-017-faq.md](US-017-faq.md) |
+| US-018 | Bônus / materiais extras | planned | [US-018-bonus.md](US-018-bonus.md) |
+| US-019 | Recuperação de senha | planned | [US-019-recuperacao-senha.md](US-019-recuperacao-senha.md) |
+| US-020 | Assinatura + paywall + webhook (Fase 6) | planned | [US-020-assinatura-pagamento.md](US-020-assinatura-pagamento.md) |
+
+Com US-001..020 o catálogo cobre o produto inteiro — do que já está no ar até a área paga (Fase 6).
+
+## Fora do catálogo — infra/ops (não são user stories)
+
+Estes itens do roadmap são **tarefas técnicas**, não histórias de valor de usuária/admin. Ficam
+fora de `stories/` de propósito; o desenho e o acompanhamento vivem no roadmap
+(`~/.claude/plans/app-desafios-da-structured-cosmos.md`, seções numeradas):
+
+- **Observabilidade** — Sentry (com scrubbing de PII, §21) + analytics leve para funil (§4).
+- **Rate-limit em serverless** — `src/lib/rate-limit.ts` usa `Map()` por instância; store
+  compartilhado (Upstash/Postgres) ou assumir best-effort (§14).
+- **Conexões Prisma** — pooler PgBouncer (6543, `?pgbouncer=true&connection_limit=1`) + `DIRECT_URL`
+  para migrations (§15).
+- **CSP** — `frame-src` (vídeo) e `connect-src` (Sentry/analytics/checkout) por feature que puxa
+  terceiros (§16).
+- **Ambientes** — local/preview/prod separados; Supabase branching no preview; migrations
+  forward-only/expand-contract (§20).
