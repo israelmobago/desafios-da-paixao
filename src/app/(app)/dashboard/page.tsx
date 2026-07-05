@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
   Compass,
@@ -29,6 +30,11 @@ const ICONS: Record<string, LucideIcon> = {
   ShieldCheck,
   PlayCircle,
   GraduationCap,
+}
+
+export const metadata: Metadata = {
+  title: 'Início — Desafios da Paixão',
+  description: 'Comece por aqui: todas as áreas do app para se comunicar com mais segurança e estratégia.',
 }
 
 export default async function DashboardPage() {

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Check, Ban, X } from 'lucide-react'
@@ -8,6 +9,20 @@ import { MICRO_DESAFIOS, getMicroDesafio } from '@/content/micro-desafios'
 
 export function generateStaticParams() {
   return MICRO_DESAFIOS.map((m) => ({ slug: m.slug }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const desafio = getMicroDesafio(slug)
+  if (!desafio) return { title: 'Micro-desafio — Desafios da Paixão' }
+  return {
+    title: `${desafio.nome} — Desafios da Paixão`,
+    description: desafio.resumo,
+  }
 }
 
 export default async function MicroDesafioPage({

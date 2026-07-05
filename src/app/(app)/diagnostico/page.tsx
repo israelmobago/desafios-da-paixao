@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import { requireUser } from '@/lib/auth-actions'
 import { PageHeading } from '@/components/ui/page-heading'
 import { DiagnosticoQuiz } from '@/components/diagnostico-quiz'
+
+export const metadata: Metadata = {
+  title: 'Diagnóstico da Situação — Desafios da Paixão',
+  description: 'Responda 8 perguntas e descubra se é hora de agir, ter cautela ou não insistir.',
+}
 
 export default async function DiagnosticoPage() {
   await requireUser()

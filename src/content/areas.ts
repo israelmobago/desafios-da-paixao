@@ -1,7 +1,9 @@
 import type { AreaCard } from './types'
 
-// Navegação da home. No MVP só Diagnóstico, Biblioteca e Gerador estão ativos;
-// o resto aparece como "em breve".
+// Navegação da home. No lançamento todas as áreas estão disponíveis. As aulas em
+// vídeo (Como usar / Fundamentos / Segurança Emocional) só voltam como cards quando
+// os vídeos forem gravados — junto das rotas /aulas/* (ver US-013). Até lá, ficam
+// fora daqui para não pendurar "em breve" na home (US-014).
 export const AREAS: AreaCard[] = [
   {
     titulo: 'Diagnóstico da Situação',
@@ -51,23 +53,5 @@ export const AREAS: AreaCard[] = [
     href: '/trilhas',
     icone: 'Route',
     status: 'disponivel',
-  },
-  {
-    titulo: 'Como usar o app',
-    descricao: 'Aulas em vídeo: um tour pelas áreas e como encaixar na sua rotina.',
-    icone: 'PlayCircle',
-    status: 'em-breve',
-  },
-  {
-    titulo: 'Fundamentos',
-    descricao: 'Aulas em vídeo: estratégia em vez de reação e como ler a reciprocidade.',
-    icone: 'GraduationCap',
-    status: 'em-breve',
-  },
-  {
-    titulo: 'Segurança Emocional',
-    descricao: 'Quando não insistir e a diferença entre estratégia e manipulação.',
-    icone: 'ShieldCheck',
-    status: 'em-breve',
   },
 ]

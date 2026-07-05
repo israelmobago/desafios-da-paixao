@@ -175,4 +175,11 @@ describe('AREAS (navegação da home)', () => {
       expect(area.href, `${area.titulo} em-breve não deveria ter href`).toBeUndefined()
     }
   })
+
+  it('home de lançamento não tem nenhum card "em-breve" (US-014)', () => {
+    // Ao lançar, toda área da home está disponível. Aulas em vídeo só voltam
+    // como card quando gravadas (com rota); até lá ficam fora de AREAS.
+    const emBreve = AREAS.filter((a) => a.status === 'em-breve').map((a) => a.titulo)
+    expect(emBreve, `cards em-breve pendurados: ${emBreve.join(', ')}`).toEqual([])
+  })
 })
