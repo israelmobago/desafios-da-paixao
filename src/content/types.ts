@@ -100,3 +100,21 @@ export interface Faq {
   pergunta: string
   resposta: string
 }
+
+/** Tipo de material bônus: texto lido no app ou atalho para outra área. */
+export type BonusTipo = 'texto' | 'link'
+
+/** Um material bônus (área logada /bonus). Dado estático puro. Invariante:
+ * `texto` tem `corpo` não-vazio; `link` tem `href` (rota interna existente). */
+export interface Bonus {
+  /** slug estável e único no catálogo de bônus. */
+  slug: string
+  titulo: string
+  /** Uma linha que resume o material no card. */
+  descricao: string
+  tipo: BonusTipo
+  /** rota interna do app (quando `tipo === 'link'`). */
+  href?: string
+  /** parágrafos do material em texto (quando `tipo === 'texto'`). */
+  corpo?: string[]
+}

@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import { Home, Compass, BookHeart, MessageCircleHeart, ListChecks, NotebookPen, CalendarDays, Route } from 'lucide-react'
+import { Home, Compass, BookHeart, MessageCircleHeart, ListChecks, NotebookPen, CalendarDays, Route, Gift } from 'lucide-react'
 
 /** Item de navegação da área logada. */
 export interface NavItem {
@@ -20,6 +20,7 @@ export const NAV: NavItem[] = [
   { href: '/diario', label: 'Diário', icon: NotebookPen },
   { href: '/plano', label: 'Plano', icon: CalendarDays },
   { href: '/trilhas', label: 'Trilhas', icon: Route },
+  { href: '/bonus', label: 'Bônus', icon: Gift },
 ]
 
 /** Nº de itens fixos no bottom-nav mobile antes do botão "Mais". */
