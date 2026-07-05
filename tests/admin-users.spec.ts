@@ -58,6 +58,40 @@ test.describe('História: admin entra sem e-mail e gerencia usuários', () => {
     await expect(page.getByRole('listitem').filter({ hasText: email })).toHaveCount(0)
   })
 
+  test('admin redefine a senha de um usuário e ela passa a valer no login', async ({ page, browser }) => {
+    const email = `e2e-reset+${Date.now()}@example.com`
+    const firstPassword = 'senha-inicial-1234'
+    const newPassword = 'senha-redefinida-9876'
+
+    await loginByPassword(page, ADMIN_EMAIL!, ADMIN_PASSWORD!)
+    await page.goto('/admin/usuarios')
+
+    // Cria o usuário
+    await page.getByLabel(/e-mail/i).fill(email)
+    await page.getByLabel(/^senha$/i).fill(firstPassword)
+    await page.getByRole('button', { name: /criar usuário/i }).click()
+    const row = page.getByRole('listitem').filter({ hasText: email })
+    await expect(row).toBeVisible()
+
+    // Redefine a senha pela linha do usuário
+    await row.getByRole('button', { name: /redefinir senha/i }).click()
+    await row.getByLabel(`Nova senha para ${email}`).fill(newPassword)
+    await row.getByRole('button', { name: /salvar/i }).click()
+    await expect(row.getByRole('status')).toHaveText(/senha redefinida/i)
+
+    // Em uma sessão separada, o usuário entra com a senha NOVA (não a inicial)
+    const userContext = await browser.newContext()
+    const userPage = await userContext.newPage()
+    await loginByPassword(userPage, email, newPassword)
+    await expect(userPage).toHaveURL(/\/dashboard/)
+    await userContext.close()
+
+    // Cleanup: admin deleta o usuário efêmero
+    page.once('dialog', (d) => d.accept())
+    await row.getByRole('button', { name: /deletar/i }).click()
+    await expect(page.getByRole('listitem').filter({ hasText: email })).toHaveCount(0)
+  })
+
   test('admin não pode deletar a si mesmo (sem botão na própria linha)', async ({ page }) => {
     await loginByPassword(page, ADMIN_EMAIL!, ADMIN_PASSWORD!)
     await page.goto('/admin/usuarios')
