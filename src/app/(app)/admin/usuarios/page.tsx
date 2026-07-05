@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageHeading } from '@/components/ui/page-heading'
 import { CreateUserForm } from './CreateUserForm'
 import { DeleteUserButton } from './DeleteUserButton'
+import { ResetPasswordButton } from './ResetPasswordButton'
 
 export default async function AdminUsuariosPage() {
   const admin = await requireAdmin()
@@ -43,7 +44,10 @@ export default async function AdminUsuariosPage() {
                       Criado em {new Date(u.createdAt).toLocaleDateString('pt-BR')}
                     </p>
                   </div>
-                  {!isSelf && <DeleteUserButton userId={u.id} email={u.email} />}
+                  <div className="flex shrink-0 items-center gap-1">
+                    <ResetPasswordButton userId={u.id} email={u.email} />
+                    {!isSelf && <DeleteUserButton userId={u.id} email={u.email} />}
+                  </div>
                 </li>
               )
             })}
