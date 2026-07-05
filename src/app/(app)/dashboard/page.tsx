@@ -8,6 +8,8 @@ import {
   CalendarDays,
   Route,
   ShieldCheck,
+  PlayCircle,
+  GraduationCap,
   ArrowRight,
   type LucideIcon,
 } from 'lucide-react'
@@ -25,6 +27,8 @@ const ICONS: Record<string, LucideIcon> = {
   CalendarDays,
   Route,
   ShieldCheck,
+  PlayCircle,
+  GraduationCap,
 }
 
 export default async function DashboardPage() {

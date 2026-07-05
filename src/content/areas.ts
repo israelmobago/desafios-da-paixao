@@ -53,6 +53,18 @@ export const AREAS: AreaCard[] = [
     status: 'disponivel',
   },
   {
+    titulo: 'Como usar o app',
+    descricao: 'Aulas em vídeo: um tour pelas áreas e como encaixar na sua rotina.',
+    icone: 'PlayCircle',
+    status: 'em-breve',
+  },
+  {
+    titulo: 'Fundamentos',
+    descricao: 'Aulas em vídeo: estratégia em vez de reação e como ler a reciprocidade.',
+    icone: 'GraduationCap',
+    status: 'em-breve',
+  },
+  {
     titulo: 'Segurança Emocional',
     descricao: 'Quando não insistir e a diferença entre estratégia e manipulação.',
     icone: 'ShieldCheck',

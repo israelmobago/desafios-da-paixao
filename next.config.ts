@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { videoFrameHosts } from "./src/lib/video";
 
 // Host do Supabase (derivado em build time) para liberar fetch/websocket no CSP.
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -31,8 +32,9 @@ const csp = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  // Embeds de vídeo (Fase 2) adicionam o host do provider aqui; hoje só 'self'.
-  "frame-src 'self'",
+  // Embeds de vídeo (Fase 2): host de cada provider vem de `videoFrameHosts()`
+  // — mesma fonte usada para montar a URL de embed, sem divergência.
+  `frame-src 'self' ${videoFrameHosts().join(" ")}`,
   "frame-ancestors 'none'",
   "upgrade-insecure-requests",
 ].join("; ");
