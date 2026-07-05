@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Home, Compass, BookHeart, MessageCircleHeart, ListChecks, NotebookPen, CalendarDays } from 'lucide-react'
+import { Home, Compass, BookHeart, MessageCircleHeart, ListChecks, NotebookPen, CalendarDays, Route } from 'lucide-react'
 
 // Adicione novos itens aqui conforme as features do app crescem. O bottom-nav
 // mobile mostra os 5 primeiros; o resto fica acessível pelo dashboard.
@@ -14,6 +14,7 @@ const NAV = [
   { href: '/checklist', label: 'Checklist', icon: ListChecks },
   { href: '/diario', label: 'Diário', icon: NotebookPen },
   { href: '/plano', label: 'Plano', icon: CalendarDays },
+  { href: '/trilhas', label: 'Trilhas', icon: Route },
 ]
 
 export function Sidebar() {
