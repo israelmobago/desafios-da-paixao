@@ -63,7 +63,9 @@ export default function PrivacidadePage() {
           <h2 className="font-heading text-lg font-semibold text-foreground">Senha e suporte</h2>
           <p>
             No momento não enviamos e-mails automáticos — inclusive de redefinição de senha. Se você
-            esquecer a senha, entre em contato com o suporte do app para recuperar o acesso.
+            estiver logada, pode trocar a senha a qualquer momento em <strong>Minha conta</strong>. Se
+            esquecer a senha e não conseguir entrar, fale com o suporte do app: nós redefinimos o seu
+            acesso e enviamos a nova senha diretamente para você.
           </p>
         </section>
       </div>
