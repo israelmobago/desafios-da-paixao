@@ -6,6 +6,8 @@ import {
   signupSchema,
   reciprocityEntrySchema,
   planoToggleSchema,
+  resetUserPasswordSchema,
+  changePasswordSchema,
   MIN_PASSWORD_LENGTH,
 } from './validation'
 
@@ -97,6 +99,48 @@ describe('reciprocityEntrySchema', () => {
   it('rejeita initiator/quality fora do enum', () => {
     expect(parseFormData(reciprocityEntrySchema, fd({ initiator: 'X', quality: 'POSITIVA' })).ok).toBe(false)
     expect(parseFormData(reciprocityEntrySchema, fd({ initiator: 'ELA', quality: 'OTIMA' })).ok).toBe(false)
+  })
+})
+
+describe('resetUserPasswordSchema', () => {
+  it('aceita userId não-vazio e senha com tamanho mínimo', () => {
+    const r = parseFormData(resetUserPasswordSchema, fd({ userId: 'uuid-123', password: 'segredo123' }))
+    expect(r).toEqual({ ok: true, data: { userId: 'uuid-123', password: 'segredo123' } })
+  })
+
+  it('rejeita userId vazio', () => {
+    expect(parseFormData(resetUserPasswordSchema, fd({ userId: '', password: 'segredo123' })).ok).toBe(false)
+  })
+
+  it('rejeita senha curta demais', () => {
+    const short = 'a'.repeat(MIN_PASSWORD_LENGTH - 1)
+    expect(parseFormData(resetUserPasswordSchema, fd({ userId: 'uuid-123', password: short })).ok).toBe(false)
+  })
+
+  it('rejeita campos ausentes', () => {
+    expect(parseFormData(resetUserPasswordSchema, fd({ userId: 'uuid-123' })).ok).toBe(false)
+    expect(parseFormData(resetUserPasswordSchema, fd({ password: 'segredo123' })).ok).toBe(false)
+  })
+})
+
+describe('changePasswordSchema', () => {
+  it('aceita senha e confirmação iguais com tamanho mínimo', () => {
+    const r = parseFormData(changePasswordSchema, fd({ password: 'segredo123', confirmPassword: 'segredo123' }))
+    expect(r).toEqual({ ok: true, data: { password: 'segredo123', confirmPassword: 'segredo123' } })
+  })
+
+  it('rejeita quando a confirmação não bate', () => {
+    const r = parseFormData(changePasswordSchema, fd({ password: 'segredo123', confirmPassword: 'outra1234' }))
+    expect(r).toEqual({ ok: false, error: 'As senhas não coincidem.' })
+  })
+
+  it('rejeita senha curta demais', () => {
+    const short = 'a'.repeat(MIN_PASSWORD_LENGTH - 1)
+    expect(parseFormData(changePasswordSchema, fd({ password: short, confirmPassword: short })).ok).toBe(false)
+  })
+
+  it('rejeita campos ausentes', () => {
+    expect(parseFormData(changePasswordSchema, fd({ password: 'segredo123' })).ok).toBe(false)
   })
 })
 
