@@ -5,16 +5,18 @@ import { PLANO } from './plano'
 import { TRILHAS, getTrilha } from './trilhas'
 import { AULAS, getAula, aulasPorArea } from './aulas'
 import { FAQS } from './faq'
+import { BONUS } from './bonus'
 import { hrefTrilhaValido } from '@/lib/trilhas'
 import { buildEmbedUrl } from '@/lib/video'
 import { agruparFaq } from '@/lib/faq'
+import { getBonus } from '@/lib/bonus'
 
 // Invariantes do conteúdo estático (§24 do roadmap): previnem link quebrado e
 // dados incompletos sem custo de runtime. Puro — só lê `src/content`.
 
 // Rotas que realmente existem no app hoje. Ao adicionar uma tela nova, some-a
 // aqui junto com o `href` correspondente em AREAS.
-const ROTAS_EXISTENTES = new Set(['/diagnostico', '/biblioteca', '/gerador', '/checklist', '/diario', '/plano', '/trilhas'])
+const ROTAS_EXISTENTES = new Set(['/diagnostico', '/biblioteca', '/gerador', '/checklist', '/diario', '/plano', '/trilhas', '/bonus'])
 
 describe('micro-desafios', () => {
   it('tem 7 micro-desafios (Biblioteca da Área 3)', () => {
@@ -211,5 +213,45 @@ describe('FAQ', () => {
     const ids = new Set(FAQS.map((f) => f.id))
     expect(ids.has('quando-nao-insistir'), 'falta a pergunta do "não insistir"').toBe(true)
     expect(ids.has('esqueci-senha'), 'falta a pergunta da limitação de senha').toBe(true)
+  })
+})
+
+describe('bônus', () => {
+  it('tem slugs únicos e no formato slug', () => {
+    const slugs = BONUS.map((b) => b.slug)
+    for (const slug of slugs) {
+      expect(slug).toMatch(/^[a-z0-9-]+$/)
+    }
+    expect(new Set(slugs).size).toBe(slugs.length)
+  })
+
+  it('tem título e descrição não-vazios', () => {
+    for (const b of BONUS) {
+      expect(b.titulo.trim(), `bônus "${b.slug}" sem título`).not.toBe('')
+      expect(b.descricao.trim(), `bônus "${b.slug}" sem descrição`).not.toBe('')
+    }
+  })
+
+  it('todo bônus tem destino válido conforme o tipo (sem material sem conteúdo)', () => {
+    for (const b of BONUS) {
+      if (b.tipo === 'texto') {
+        expect(b.corpo && b.corpo.length > 0, `bônus texto "${b.slug}" sem corpo`).toBe(true)
+        for (const paragrafo of b.corpo ?? []) {
+          expect(paragrafo.trim(), `bônus "${b.slug}" com parágrafo vazio`).not.toBe('')
+        }
+      } else {
+        expect(b.href, `bônus link "${b.slug}" sem href`).toBeDefined()
+        expect(
+          ROTAS_EXISTENTES.has(b.href!),
+          `bônus link "${b.slug}" aponta para rota inexistente: ${b.href}`,
+        ).toBe(true)
+      }
+    }
+  })
+
+  it('resolve cada slug por getBonus', () => {
+    for (const b of BONUS) {
+      expect(getBonus(BONUS, b.slug)).toBe(b)
+    }
   })
 })
