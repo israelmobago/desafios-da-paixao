@@ -3,7 +3,9 @@ import { MICRO_DESAFIOS, getMicroDesafio } from './micro-desafios'
 import { AREAS } from './areas'
 import { PLANO } from './plano'
 import { TRILHAS, getTrilha } from './trilhas'
+import { AULAS, getAula, aulasPorArea } from './aulas'
 import { hrefTrilhaValido } from '@/lib/trilhas'
+import { buildEmbedUrl } from '@/lib/video'
 
 // Invariantes do conteúdo estático (§24 do roadmap): previnem link quebrado e
 // dados incompletos sem custo de runtime. Puro — só lê `src/content`.
@@ -104,6 +106,56 @@ describe('trilhas por situação', () => {
     for (const t of TRILHAS) {
       expect(getTrilha(t.slug)).toBe(t)
     }
+  })
+})
+
+describe('aulas em vídeo', () => {
+  const areasValidas = new Set(['como-usar', 'fundamentos', 'seguranca'])
+
+  it('tem slugs únicos e não-vazios', () => {
+    const slugs = AULAS.map((a) => a.slug)
+    for (const slug of slugs) {
+      expect(slug).toMatch(/^[a-z0-9-]+$/)
+    }
+    expect(new Set(slugs).size).toBe(slugs.length)
+  })
+
+  it('toda aula tem videoId não-vazio (a máquina nunca fica sem destino)', () => {
+    for (const a of AULAS) {
+      expect(a.videoId.trim(), `aula "${a.slug}" sem videoId`).not.toBe('')
+    }
+  })
+
+  it('todo videoId gera uma URL de embed válida', () => {
+    for (const a of AULAS) {
+      expect(() => buildEmbedUrl(a.provider, a.videoId)).not.toThrow()
+    }
+  })
+
+  it('tem campos essenciais preenchidos e área conhecida', () => {
+    for (const a of AULAS) {
+      expect(a.titulo.trim()).not.toBe('')
+      expect(a.descricao.trim()).not.toBe('')
+      expect(areasValidas.has(a.area), `aula "${a.slug}" com área inválida: ${a.area}`).toBe(true)
+    }
+  })
+
+  it('cobre as três áreas de aulas (1 Como usar, 2 Fundamentos, 6 Segurança)', () => {
+    for (const area of areasValidas) {
+      expect(aulasPorArea(area as 'como-usar').length, `área "${area}" sem aulas`).toBeGreaterThan(0)
+    }
+  })
+
+  it('resolve cada slug por getAula', () => {
+    for (const a of AULAS) {
+      expect(getAula(a.slug)).toBe(a)
+    }
+  })
+
+  it('nenhuma aula está gravada ainda — produção mostra "em breve"', () => {
+    // Enquanto os vídeos reais não existem, toda aula é placeholder. Ao gravar,
+    // vire `gravada: true` na aula correspondente e este teste passa a excluí-la.
+    expect(AULAS.every((a) => a.gravada === false)).toBe(true)
   })
 })
 
