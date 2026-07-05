@@ -48,8 +48,9 @@ export const AREAS: AreaCard[] = [
   {
     titulo: 'Trilhas por Situação',
     descricao: 'Ele sumiu, reconquistar o ex, algo casual, relação fria e despertar interesse.',
+    href: '/trilhas',
     icone: 'Route',
-    status: 'em-breve',
+    status: 'disponivel',
   },
   {
     titulo: 'Segurança Emocional',
