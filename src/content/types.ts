@@ -63,3 +63,28 @@ export interface AreaCard {
   icone: string
   status: 'disponivel' | 'em-breve'
 }
+
+/** Provider de vídeo suportado pelo player. Provider-agnóstico por design
+ * (a fase paga pode exigir URL assinada de outro host). Ver `src/lib/video.ts`. */
+export type VideoProvider = 'youtube'
+
+/** As três áreas de aulas em vídeo do curso (Áreas 1, 2 e 6). */
+export type AreaAula = 'como-usar' | 'fundamentos' | 'seguranca'
+
+/** Uma aula em vídeo (Áreas 1/2/6). Dado estático puro — a máquina existe com
+ * IDs placeholder até os vídeos reais serem gravados (`gravada: false`). */
+export interface Lesson {
+  /** slug estável, único no catálogo de aulas. */
+  slug: string
+  /** área do curso à qual a aula pertence. */
+  area: AreaAula
+  titulo: string
+  /** Uma linha que resume a aula nos cards. */
+  descricao: string
+  provider: VideoProvider
+  /** ID do vídeo no provider. Invariante: nunca vazio (placeholder até gravar). */
+  videoId: string
+  /** false enquanto é placeholder; vira true quando o vídeo real é gravado.
+   * A produção mostra "em breve" para toda aula ainda não gravada. */
+  gravada: boolean
+}
