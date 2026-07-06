@@ -1,5 +1,5 @@
 # US-014 — Navegação mobile + polish de lançamento
-**Status:** planned
+**Status:** shipped (PR #12)
 **Persona:** Usuária (logada)
 **Épico:** Lançamento & polish · **Fase:** 5
 **Prioridade:** Alta (é o acabamento que fecha o app para o lançamento)

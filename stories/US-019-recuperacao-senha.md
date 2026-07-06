@@ -1,5 +1,5 @@
 # US-019 — Recuperação de senha
-**Status:** planned (fase futura — requer e-mail/SMTP)
+**Status:** parcial — recuperação **sem e-mail** entregue (PR #15: reset pelo admin em `/admin/usuarios` + troca logada em `/conta`); auto-reset por e-mail (Etapa B) aguarda SMTP
 **Persona:** Usuária
 **Épico:** Acesso & conta · **Fase:** paga/futura (§8 do roadmap)
 **Prioridade:** Alta quando houver e-mail (hoje é risco de produto conhecido e assumido)
