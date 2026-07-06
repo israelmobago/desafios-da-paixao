@@ -46,6 +46,30 @@ export const signupSchema = z
 
 export type SignupInput = z.infer<typeof signupSchema>
 
+// Reset de senha pelo admin (§recuperação sem e-mail): o admin, via service
+// role, define uma senha nova para um usuário existente. `userId` vem da linha
+// da tabela, não é digitado — mas validamos que não está vazio por segurança.
+export const resetUserPasswordSchema = z.object({
+  userId: z.string().min(1),
+  password: z.string().min(MIN_PASSWORD_LENGTH),
+})
+
+export type ResetUserPasswordInput = z.infer<typeof resetUserPasswordSchema>
+
+// Troca da própria senha (usuário logado). Exige confirmação para evitar erro
+// de digitação — o alvo é sempre a sessão, então não há e-mail/userId no input.
+export const changePasswordSchema = z
+  .object({
+    password: z.string().min(MIN_PASSWORD_LENGTH),
+    confirmPassword: z.string().min(MIN_PASSWORD_LENGTH),
+  })
+  .refine((d) => d.password === d.confirmPassword, {
+    message: 'As senhas não coincidem.',
+    path: ['confirmPassword'],
+  })
+
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>
+
 // Nova entrada do Diário de Reciprocidade. `occurredOn` é definido no servidor
 // (hoje) — minimização: o form só coleta quem puxou, a qualidade e uma nota
 // curta opcional (dado sensível).

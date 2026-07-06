@@ -1,8 +1,9 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { createUser, deleteUser } from '@/server/admin-users'
+import { createUser, deleteUser, resetUserPassword } from '@/server/admin-users'
 import { parseCreateUserInput } from '@/lib/admin-users'
+import { parseFormData, resetUserPasswordSchema } from '@/lib/validation'
 
 export type CreateUserState = { status: 'idle' | 'success' | 'error'; message?: string }
 
@@ -27,6 +28,27 @@ export async function createUserAction(
 
   revalidatePath('/admin/usuarios')
   return { status: 'success', message: `Usuário ${parsed.email} criado.` }
+}
+
+export type ResetPasswordState = { status: 'idle' | 'success' | 'error'; message?: string }
+
+export async function resetPasswordAction(
+  _prev: ResetPasswordState,
+  formData: FormData,
+): Promise<ResetPasswordState> {
+  const parsed = parseFormData(resetUserPasswordSchema, formData)
+  if (!parsed.ok) {
+    return { status: 'error', message: 'A senha deve ter ao menos 8 caracteres.' }
+  }
+
+  try {
+    await resetUserPassword(parsed.data.userId, parsed.data.password)
+  } catch {
+    return { status: 'error', message: 'Não foi possível redefinir a senha. Tente novamente.' }
+  }
+
+  revalidatePath('/admin/usuarios')
+  return { status: 'success', message: 'Senha redefinida.' }
 }
 
 export async function deleteUserAction(formData: FormData): Promise<void> {

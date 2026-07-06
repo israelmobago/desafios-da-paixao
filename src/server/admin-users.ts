@@ -33,6 +33,15 @@ export async function createUser(email: string, password: string): Promise<void>
   if (error) throw new Error(error.message)
 }
 
+// Redefine a senha de um usuário existente (recuperação sem e-mail). O admin
+// entrega a senha nova por fora (WhatsApp/DM). Reforça requireAdmin no servidor.
+export async function resetUserPassword(targetUserId: string, newPassword: string): Promise<void> {
+  await requireAdmin()
+  const admin = createAdminClient()
+  const { error } = await admin.auth.admin.updateUserById(targetUserId, { password: newPassword })
+  if (error) throw new Error(error.message)
+}
+
 export async function deleteUser(targetUserId: string): Promise<void> {
   const adminUser = await requireAdmin()
   if (!canDeleteUser(targetUserId, adminUser.id)) {
