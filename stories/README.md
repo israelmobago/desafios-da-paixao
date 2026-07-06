@@ -76,13 +76,13 @@ mergeia no `main`.
 | US-010 | Plano de 7 dias | shipped | [US-010-plano.md](US-010-plano.md) |
 | US-011 | Trilhas por situação | shipped | [US-011-trilhas.md](US-011-trilhas.md) |
 | US-012 | Admin: criar/deletar usuários | shipped | [US-012-admin-usuarios.md](US-012-admin-usuarios.md) |
-| US-013 | Aulas em vídeo (Slice D) | planned | [US-013-aulas-video.md](US-013-aulas-video.md) |
-| US-014 | Navegação mobile + polish (Slice F) | planned | [US-014-nav-polish.md](US-014-nav-polish.md) |
+| US-013 | Aulas em vídeo (Slice D) | parcial (máquina no main, aguarda vídeos reais) | [US-013-aulas-video.md](US-013-aulas-video.md) |
+| US-014 | Navegação mobile + polish (Slice F) | shipped | [US-014-nav-polish.md](US-014-nav-polish.md) |
 | US-015 | Landing pública `/` | shipped | [US-015-landing.md](US-015-landing.md) |
 | US-016 | Páginas legais (privacidade + termos) | shipped | [US-016-legais.md](US-016-legais.md) |
-| US-017 | FAQ | planned | [US-017-faq.md](US-017-faq.md) |
-| US-018 | Bônus / materiais extras | planned | [US-018-bonus.md](US-018-bonus.md) |
-| US-019 | Recuperação de senha | planned | [US-019-recuperacao-senha.md](US-019-recuperacao-senha.md) |
+| US-017 | FAQ | shipped | [US-017-faq.md](US-017-faq.md) |
+| US-018 | Bônus / materiais extras | shipped | [US-018-bonus.md](US-018-bonus.md) |
+| US-019 | Recuperação de senha | parcial (sem e-mail: PR #15; auto-reset por e-mail aguarda SMTP) | [US-019-recuperacao-senha.md](US-019-recuperacao-senha.md) |
 | US-020 | Assinatura + paywall + webhook (Fase 6) | planned | [US-020-assinatura-pagamento.md](US-020-assinatura-pagamento.md) |
 
 Com US-001..020 o catálogo cobre o produto inteiro — do que já está no ar até a área paga (Fase 6).

@@ -1,5 +1,5 @@
 # US-017 — FAQ (Perguntas frequentes)
-**Status:** planned
+**Status:** shipped (PR #13)
 **Persona:** Visitante / Usuária
 **Épico:** Lançamento & polish · **Fase:** 5
 **Prioridade:** Média (reduz atrito de conversão e dúvidas de suporte)

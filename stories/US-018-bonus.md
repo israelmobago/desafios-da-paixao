@@ -1,5 +1,5 @@
 # US-018 — Bônus / materiais extras
-**Status:** planned
+**Status:** shipped (PR #14) · copy é rascunho a refinar
 **Persona:** Usuária (logada)
 **Épico:** Lançamento & polish · **Fase:** 5
 **Prioridade:** Média (aumenta valor percebido e retenção)
